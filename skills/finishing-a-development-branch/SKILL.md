@@ -50,6 +50,12 @@ plan, the conversation, or the branch's upstream. If it is not already
 known, ask: "This branch split from <your best guess> - is that correct?"
 Confirm before merging: merging into the wrong base is expensive to undo.
 
+<!-- local: sean -->
+**Default:** related work goes in one PR with one squashed commit, against
+the repo's integration branch (from CLAUDE.md, e.g. `develop`), unless your
+human partner says otherwise. Don't split by change type.
+<!-- /local -->
+
 ## Step 4: Present Options
 
 **Normal repo and named-branch worktree — present exactly these 3 options:**

@@ -1,13 +1,13 @@
 {
-  "name": "superpowers",
-  "description": "Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques",
-  "version": "7.0.0",
+  "name": "trivialpowers",
+  "description": "Sean Ahn's fork of Superpowers (obra/superpowers): the full Superpowers skills library plus design-note, sequence-diagram, plan-lifecycle and single-PR workflow rules",
+  "version": "7.0.0-sean.1",
   "author": {
-    "name": "Jesse Vincent",
-    "email": "jesse@fsck.com"
+    "name": "Sean Ahn",
+    "email": "seanahn@youriris.com"
   },
-  "homepage": "https://github.com/obra/superpowers",
-  "repository": "https://github.com/obra/superpowers",
+  "homepage": "https://github.com/seanahn/trivialpowers",
+  "repository": "https://github.com/seanahn/trivialpowers",
   "license": "MIT",
   "keywords": [
     "skills",

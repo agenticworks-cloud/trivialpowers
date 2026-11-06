@@ -18,6 +18,12 @@ Rank them by importance.
 
 Skip anything the document explicitly leaves to the builder, and anything
 you could reasonably decide yourself. Skip nitpicks about wording.
+<!-- local: sean -->
+
+If the document has sequence diagrams, check them against the text. List
+any component, call or ordering that appears in one but not the other, and
+any likely failure path that neither covers.
+<!-- /local -->
 
 If nothing important is left, say "nothing important left".
 ```

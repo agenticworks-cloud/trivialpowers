@@ -23,6 +23,11 @@ why?
   blue"). This is a quick, clear task. Do it, and say what you did.
 - **Something non-trivial is missing.** Start the conversation.
 
+<!-- local: sean -->
+**Editing an existing note or design doc is not a new design.** Edit it
+directly; this skill does not apply.
+<!-- /local -->
+
 ## Your First Message
 
 Your first message is two things, in this order:
@@ -135,7 +140,7 @@ words. They can override it.
 |------|----------------------|------|
 | A quick, clear task | the request itself | do it |
 | A small change | in chat | build it through the normal workflow |
-| A project with a written design | a written design document | a full plan (for software: superpowers:writing-plans) |
+| A project with a written design | a written design document | a full plan (for software: trivialpowers:writing-plans) |
 
 If it grows mid-task, stop, say so, and step up a size.
 
@@ -152,10 +157,29 @@ could plan from without going back to your human partner. Cover:
 - constraints
 - the parts of the how they decided, as they decided them
 - what's left to the builder
+<!-- local: sean -->
+- when more than one component is involved: one to three ASCII sequence
+  diagrams of the main flows, including the failure path that matters
+  most. Draw them while writing the design, before the builder check.
+  Style and example: `sequence-diagrams.md` in this directory.
+<!-- /local -->
 
 **Where it goes:** in a software repo,
 `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`, committed.
 Otherwise, ask. Your human partner's preferences override both.
+
+<!-- local: sean -->
+**If the repo has a numbered notes convention** (e.g.
+`docs/notes/NNN-<area>.<topic>.md` with range index notes, described in its
+CLAUDE.md or a notes index), the design is a note instead: pick the range,
+take the next free number, use the `# NNN — Title` heading, and add a line
+to the range's index note. Ask if the range is unclear. Otherwise use the
+default location above.
+
+**The design is the lasting reference** for what gets built. It is kept up
+to date through planning and execution (see trivialpowers:writing-plans and
+trivialpowers:executing-plans).
+<!-- /local -->
 
 **Builder check:** dispatch a fresh subagent with
 `builder-check-prompt.md` in this directory. When you tell your human
@@ -189,7 +213,7 @@ stays labeled throwaway, and keeping what it produced is a new request
 that comes back through this gate.
 
 After a project's document is approved, the next step is the plan. For
-software, invoke superpowers:writing-plans and no other skill.
+software, invoke trivialpowers:writing-plans and no other skill.
 </HARD-GATE>
 
 ## Red Flags

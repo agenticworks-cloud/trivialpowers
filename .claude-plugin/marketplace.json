@@ -1,19 +1,19 @@
 {
-  "name": "superpowers-dev",
-  "description": "Development marketplace for Superpowers core skills library",
+  "name": "trivialpowers-dev",
+  "description": "Development marketplace for trivialpowers, a fork of Superpowers",
   "owner": {
-    "name": "Jesse Vincent",
-    "email": "jesse@fsck.com"
+    "name": "Sean Ahn",
+    "email": "seanahn@youriris.com"
   },
   "plugins": [
     {
-      "name": "superpowers",
-      "description": "Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques",
-      "version": "7.0.0",
+      "name": "trivialpowers",
+      "description": "Sean Ahn's fork of Superpowers (obra/superpowers): the full Superpowers skills library plus design-note, sequence-diagram, plan-lifecycle and single-PR workflow rules",
+      "version": "7.0.0-sean.1",
       "source": "./",
       "author": {
-        "name": "Jesse Vincent",
-        "email": "jesse@fsck.com"
+        "name": "Sean Ahn",
+        "email": "seanahn@youriris.com"
       }
     }
   ]
