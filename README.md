@@ -7,25 +7,29 @@ Superpowers is a complete software development methodology for your coding agent
 ## trivialpowers pipeline
 
 ```
-+------------------+  approve   +------------------+  approve   +-------------------+
-| Spec / design    |----------->|       Plan       |----------->|  TDD-based impl   |
-| (numbered note)  |<-----------| (build steps,    |            |  red -> green ->  |
-|                  | decisions  |  code names)     |            |  commit per task  |
-+------------------+            +------------------+            +-------------------+
-         ^                                                          |           |
-         |    impl detail updates (rulings, what changed)           |           |
-         +----------------------------------------------------------+           |
-                                                                                |
-                                                                                | "make a PR"
-                                                                                v
-                              +--------------------+ fixes,     +-------------------+
-                              |        PR          |<-----------|  Local review     |
-                              | one squashed commit| squash,    |  (Fable 5.1,      |
-                              | -> develop         | push       |  stops for you)   |
-                              +--------------------+            +-------------------+
++--------------------+  approve   +------------------+  approve   +-------------------+
+| Spec / design      |----------->|       Plan       |----------->|  TDD-based impl   |
+| (numbered note)    |<-----------| (build steps,    |            |  red -> green ->  |
+| +----------------+ | decisions  |  code names)     |            |  commit per task  |
+| | sequence       | |            +------------------+            +-------------------+
+| | diagrams       | |                                                |           |
+| | (ASCII)        | |                                                |           |
+| +----------------+ |                                                |           |
++---------^----------+                                                |           |
+          |   impl detail updates (rulings, what changed)             |           |
+          +-----------------------------------------------------------+           |
+                                                                                  |
+                                                                                  | "make a PR"
+                                                                                  v
+                                +--------------------+ fixes,     +-------------------+
+                                |        PR          |<-----------|  Local review     |
+                                | one squashed commit| squash,    |  (Fable 5.1,      |
+                                | -> develop         | push       |  stops for you)   |
+                                +--------------------+            +-------------------+
 ```
 
-- **Spec / design**: `brainstorming` writes it as a numbered note when the repo has that convention, with sequence diagrams for multi-component work. It is the lasting reference.
+- **Spec / design**: `brainstorming` writes it as a numbered note when the repo has that convention. It is the lasting reference.
+- **Sequence diagrams (part of the design)**: for multi-component work, one to three ASCII sequence diagrams of the main flows and the key failure path, drawn into the design note while it is written. The builder check compares them with the text. They are not a separate step.
 - **Plan**: `writing-plans` holds only build steps and code names. Every design decision it makes goes back into the design right away. The plan is deleted in the PR that completes it.
 - **TDD-based impl**: failing test first, then code, then a commit per task. Rulings and anything that changed during the build flow back into the design before merge.
 - **Local review**: on "make a PR", unless the change is trivial, a Fable 5.1 subagent reviews the diff and intent only (not the session). The session stops and shows the findings verbatim.
