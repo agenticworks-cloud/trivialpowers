@@ -2,6 +2,36 @@
 
 Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.
 
+> **trivialpowers** is a personal fork of Superpowers v7.0.0 (upstream: `obra/superpowers`). It keeps upstream's skills and adds a few workflow rules, marked `<!-- local: sean -->` in the skill files. Skills are namespaced `trivialpowers:`.
+
+## trivialpowers pipeline
+
+```
++------------------+  approve   +------------------+  approve   +-------------------+
+| Spec / design    |----------->|       Plan       |----------->|  TDD-based impl   |
+| (numbered note)  |<-----------| (build steps,    |            |  red -> green ->  |
+|                  | decisions  |  code names)     |            |  commit per task  |
++------------------+            +------------------+            +-------------------+
+         ^                                                          |           |
+         |    impl detail updates (rulings, what changed)           |           |
+         +----------------------------------------------------------+           |
+                                                                                |
+                                                                                | "make a PR"
+                                                                                v
+                              +--------------------+ fixes,     +-------------------+
+                              |        PR          |<-----------|  Local review     |
+                              | one squashed commit| squash,    |  (Fable 5.1,      |
+                              | -> develop         | push       |  stops for you)   |
+                              +--------------------+            +-------------------+
+```
+
+- **Spec / design**: `brainstorming` writes it as a numbered note when the repo has that convention, with sequence diagrams for multi-component work. It is the lasting reference.
+- **Plan**: `writing-plans` holds only build steps and code names. Every design decision it makes goes back into the design right away. The plan is deleted in the PR that completes it.
+- **TDD-based impl**: failing test first, then code, then a commit per task. Rulings and anything that changed during the build flow back into the design before merge.
+- **Local review**: on "make a PR", unless the change is trivial, a Fable 5.1 subagent reviews the diff and intent only (not the session). The session stops and shows the findings verbatim.
+- **PR**: the findings you choose are fixed, then the work is pushed as one PR with one squashed commit against the integration branch, with no second review.
+- Later work starts from the design (`resuming-design-work`), never from an old plan.
+
 ## Table of Contents
 
 - [How it works](#how-it-works)
