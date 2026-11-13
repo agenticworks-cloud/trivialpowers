@@ -1,6 +1,6 @@
 ---
 name: finishing-a-development-branch
-description: Use when implementation is complete, all tests pass, and you need to decide how to integrate the work
+description: Use when implementation is complete, all tests pass, and you need to decide how to integrate the work - including when your human partner asks to make, open or push a PR
 ---
 
 # Finishing a Development Branch
@@ -55,6 +55,9 @@ Still present the options in Step 4. When the choice is a PR, it is one PR
 with one squashed commit, against the repo's integration branch (from
 CLAUDE.md, e.g. `develop`), unless your human partner says otherwise. Don't
 split related work by change type.
+
+If your human partner has already asked for a PR ("make a PR", "push and
+open a PR"), that is their choice: skip the menu and go to Option 2.
 <!-- /local -->
 
 ## Step 4: Present Options
@@ -118,6 +121,40 @@ git branch -d <feature-branch>
 ```
 
 ### Option 2: Push and Create PR
+
+<!-- local: sean -->
+**Local review first (Fable 5.1).** Before squashing or pushing, get an
+independent review, unless the change is trivial.
+
+**Trivial = skip:** docs or notes only, or under ~20 changed lines with no
+logic. Scripts, workflows/CI, credentials and tests are never trivial. When
+you skip, say so in one line ("trivial: docs only, skipping the local
+review") so your human partner can override it.
+
+**Otherwise:**
+
+1. Dispatch a **subagent with model `fable`** (Fable 5.1), filling
+   `../requesting-code-review/code-reviewer.md`. Give it only: the base
+   (merge-base with the integration branch) and HEAD SHAs, what the change is
+   for (your human partner's request in their words, or the design
+   doc/note path if there is one), and the instruction to read touched files
+   only where the diff isn't enough. Never your session's history: it costs
+   tokens and anchors the reviewer on your reasoning. Ask for findings as
+   severity, `file:line`, and a one-line reason.
+2. **Stop.** Show the reviewer's findings **verbatim**. Your own view comes
+   after, clearly marked as yours. Never drop, merge or soften a finding
+   before your human partner has seen it. You wrote this code, which is why
+   the review exists.
+3. Wait. Fix the findings they choose, then continue below (squash, push,
+   PR) **without a second review**.
+
+| Thought | Reality |
+|---------|---------|
+| "Tests pass, the review is redundant" | Tests check what you thought of. The review is for what you didn't. |
+| "They're in a hurry, I'll skip it" | Hurry is not trivial. Only the trivial rule skips it. |
+| "CI's reviewer will catch it" | Catching it before GitHub is the whole point. |
+| "Finding 3 is wrong, I'll leave it out" | Show it, then say why you disagree. |
+<!-- /local -->
 
 ```bash
 git push -u origin <feature-branch>

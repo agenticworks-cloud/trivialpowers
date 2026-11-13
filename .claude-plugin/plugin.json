@@ -1,7 +1,7 @@
 {
   "name": "trivialpowers",
   "description": "Sean Ahn's fork of Superpowers (obra/superpowers): the full Superpowers skills library plus design-note, sequence-diagram, plan-lifecycle and single-PR workflow rules",
-  "version": "7.0.0-sean.2",
+  "version": "7.0.0-sean.3",
   "author": {
     "name": "Sean Ahn",
     "email": "seanahn@youriris.com"
