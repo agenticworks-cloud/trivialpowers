@@ -13,20 +13,20 @@ Superpowers is a complete software development methodology for your coding agent
 | +----------------+ | decisions  |  code names)     |            |  commit per task  |
 | | sequence       | |            +------------------+            +-------------------+
 | | diagrams       | |                                                |           |
-| | auto when      | |                                                |           |
-| | >1 component   | |                                                |           |
+| | (auto if       | |                                                |           |
+| | needed)        | |                                                |           |
 | +----------------+ |                                                |           |
 +---------^----------+                                                |           |
           |   impl detail updates (rulings, what changed)             |           |
           +-----------------------------------------------------------+           |
                                                                                   | "make a PR"
-                                                                                  | (auto)
+                                                                                  |
                                                                                   v
                                 +--------------------+ fixes,     +-------------------+
                                 |        PR          |<-----------|  Local review     |
                                 | one squashed commit| squash,    |  (Fable 5.1,      |
                                 | -> develop         | push       |  stops for you)   |
-                                +--------------------+            |  skip if trivial  |
+                                +--------------------+            |  (auto if needed) |
                                                                   +-------------------+
 ```
 
@@ -37,8 +37,6 @@ Superpowers is a complete software development methodology for your coding agent
 - **Local review**: on "make a PR", unless the change is trivial, a Fable 5.1 subagent reviews the diff and intent only (not the session). The session stops and shows the findings verbatim.
 - **PR**: the findings you choose are fixed, then the work is pushed as one PR with one squashed commit against the integration branch, with no second review.
 - Later work starts from the design (`resuming-design-work`), never from an old plan.
-
-**"auto" means a skill instruction, not enforcement.** Sequence diagrams are drawn when brainstorming writes a design for multi-component work. The local review runs when asking for a PR loads `finishing-a-development-branch` and the change isn't trivial. Both depend on the model loading and following the skill; nothing blocks a push that skips the review.
 
 ## Table of Contents
 
