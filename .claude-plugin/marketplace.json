@@ -2,18 +2,16 @@
   "name": "trivialpowers-dev",
   "description": "Development marketplace for trivialpowers, a fork of Superpowers",
   "owner": {
-    "name": "Sean Ahn",
-    "email": "seanahn@youriris.com"
+    "name": "Sean Ahn"
   },
   "plugins": [
     {
       "name": "trivialpowers",
       "description": "Sean Ahn's fork of Superpowers (obra/superpowers): the full Superpowers skills library plus design-note, sequence-diagram, plan-lifecycle and single-PR workflow rules",
-      "version": "7.0.0-sean.3",
+      "version": "7.0.0-sean.4",
       "source": "./",
       "author": {
-        "name": "Sean Ahn",
-        "email": "seanahn@youriris.com"
+        "name": "Sean Ahn"
       }
     }
   ]
