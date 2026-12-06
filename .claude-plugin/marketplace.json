@@ -1,6 +1,8 @@
 {
   "name": "trivialpowers-dev",
-  "description": "Development marketplace for trivialpowers, a fork of Superpowers",
+  "metadata": {
+    "description": "Development marketplace for trivialpowers, a fork of Superpowers"
+  },
   "owner": {
     "name": "Sean Ahn"
   },
