@@ -17,6 +17,7 @@ Live in `tests/`. Currently:
 - `tests/claude-code/test-subagent-driven-development.sh` — agent-can-describe-SDD test (no quorum counterpart; tests description-recall, not behavior).
 - `tests/claude-code/test-subagent-driven-development-integration.sh` — extended SDD integration with token analysis (quorum covers the YAGNI subset; bash adds commit-count, Claude Code task-tracking, and token telemetry assertions).
 - `tests/claude-code/test-worktree-native-preference.sh` — RED-GREEN-REFACTOR validation for worktree skill (quorum covers the PRESSURE phase; bash also covers RED/GREEN baselines).
+- `tests/claude-code/test-resuming-design-work-index.sh` — retrieval test for the numbered-notes convention: control vs. a repo CLAUDE.md pointer line vs. the resuming-design-work lookup step vs. both, 5 real `claude -p` reps per arm. Needs a source repo's `docs/notes` and CLAUDE.md in env, so it runs directly, not from `run-skill-tests.sh`.
 - `tests/explicit-skill-requests/` — Haiku-specific, multi-turn, and skill-name-prompted tests not covered by quorum.
 - `tests/diagnosing-superpowers/test-skill-structure.sh` — structural checks for the diagnosing-superpowers skill (frontmatter, referenced files, leak scan, word budget); behavior-scenario eval records are kept by the maintainer outside the repo.
 

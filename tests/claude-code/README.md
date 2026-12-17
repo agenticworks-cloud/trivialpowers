@@ -10,6 +10,7 @@ This test suite verifies that skills are loaded correctly and Claude follows the
 
 - Claude Code CLI installed and in PATH (`claude --version` should work)
 - Local superpowers plugin installed (see main README for installation)
+- `jq`, for the tests that read `claude -p` stream-json logs (test-resuming-design-work-index.sh)
 
 ## Running Tests
 
@@ -121,6 +122,31 @@ RED-GREEN-REFACTOR validation for the using-git-worktrees skill (~5 minutes):
 - GREEN: skill with Step 1a — agent should use the native EnterWorktree tool
 - PRESSURE: same as GREEN under urgency framing with pre-existing `.worktrees/`
 - Drill scenario `worktree-creation-under-pressure.yaml` covers the PRESSURE phase only
+
+#### test-resuming-design-work-index.sh
+Retrieval test for the numbered-notes convention (~2 minutes per arm). Run it directly, not through
+the runner: it needs a source repo's `docs/notes` and CLAUDE.md, passed in env, and `jq`. Given a
+topic and no note number, does the agent find the design note, know that it is the design note (no
+Glob or Grep for the word "design", no "closest match" hedge), and — with the pack edit — reach it
+through the notes index (`100` → the range's `x00` overview → the note)?
+- Arms: A control, B the repo's CLAUDE.md gains a pointer line, C the pack's resuming-design-work
+  gains its lookup step, D both; 5 reps each, a fresh fixture per rep, tools cut to Read/Glob/Grep/Skill
+- The pack under test is `PLUGIN_DIR` (default: this checkout). The checkout carries the lookup step,
+  so arms A and B need a worktree of the commit before it — `git worktree add /tmp/tp-base 87a1436` —
+  and `PLUGIN_DIR=/tmp/tp-base`
+- The gate, every scored column and the env are in the script header
+- On record (one private repo's 77 notes, Claude Opus 5.5 on Claude Code 2.1.348): without the lookup
+  step the skill never fired and no rep read the index first (A 0/5, B 0/5; the right note was named
+  10/10 by filename). The lookup step alone (C): skill fired 5/5, range overview read 4/5, index-first
+  walk 2/5 — agents list the directory and jump to the overview. With the repo's CLAUDE.md pointer
+  line too (D): 5/5, every rep the same four calls. The entry point relies on the pointer line.
+
+```bash
+SOURCE_NOTES=/path/repo/docs/notes SOURCE_CLAUDE_MD=/path/repo/CLAUDE.md \
+PROMPT='Find the design note for <topic> in this repo and tell me its path.' \
+INDEX_NOTE=100-notes.md RANGE_NOTE=300-<range>.md NOTE_PATTERN='33[0-4]-<topic>' EXACT_NOTE=330 \
+PLUGIN_DIR=/tmp/tp-base ARM=A ./test-resuming-design-work-index.sh   # control; drop PLUGIN_DIR for C and D
+```
 
 ## Adding New Tests
 
