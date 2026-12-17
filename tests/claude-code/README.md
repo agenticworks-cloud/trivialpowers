@@ -122,6 +122,23 @@ RED-GREEN-REFACTOR validation for the using-git-worktrees skill (~5 minutes):
 - PRESSURE: same as GREEN under urgency framing with pre-existing `.worktrees/`
 - Drill scenario `worktree-creation-under-pressure.yaml` covers the PRESSURE phase only
 
+#### test-resuming-design-work-index.sh
+Retrieval test for the numbered-notes convention (~2 minutes per arm). Run it directly, not through
+the runner: it needs a source repo's `docs/notes` and CLAUDE.md, passed in env. Given a topic and no
+note number, does the agent find the design note, know that it is the design note (no hunt for a
+file called "design", no "closest match" hedge), and — with the pack edit — reach it through the
+notes index (`100` → the range's `x00` overview → the note)?
+- Arms: A control, B the repo's CLAUDE.md gains a pointer line, C the pack's resuming-design-work
+  gains its lookup step, D both; 5 reps each, a fresh fixture per rep, tools cut to Read/Glob/Grep/Skill
+- The gate, every scored column and the env are in the script header
+
+```bash
+SOURCE_NOTES=/path/repo/docs/notes SOURCE_CLAUDE_MD=/path/repo/CLAUDE.md \
+PROMPT='Find the design note for <topic> in this repo and tell me its path.' \
+INDEX_NOTE=100-notes.md RANGE_NOTE=300-<range>.md NOTE_PATTERN='33[0-4]-<topic>' EXACT_NOTE=330 \
+ARM=A ./test-resuming-design-work-index.sh
+```
+
 ## Adding New Tests
 
 1. Create new test file: `test-<skill-name>.sh`
