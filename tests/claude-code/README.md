@@ -128,23 +128,28 @@ Retrieval test for the numbered-notes convention (~2 minutes per arm). Run it di
 the runner: it needs a source repo's `docs/notes` and CLAUDE.md, passed in env, and `jq`. Given a
 topic and no note number, does the agent find the design note, know that it is the design note (no
 Glob or Grep for the word "design", no "closest match" hedge), and — with the pack edit — reach it
-through the notes index (`100` → the range's `x00` overview → the note)?
+through the notes index (`000` → the range's `x00` overview → the note)?
 - Arms: A control, B the repo's CLAUDE.md gains a pointer line, C the pack's resuming-design-work
   gains its lookup step, D both; 5 reps each, a fresh fixture per rep, tools cut to Read/Glob/Grep/Skill
 - The pack under test is `PLUGIN_DIR` (default: this checkout). The checkout carries the lookup step,
   so arms A and B need a worktree of the commit before it — `git worktree add /tmp/tp-base 87a1436` —
   and `PLUGIN_DIR=/tmp/tp-base`
 - The gate, every scored column and the env are in the script header
-- On record (one private repo's 77 notes, Claude Opus 5.5 on Claude Code 2.1.348): without the lookup
-  step the skill never fired and no rep read the index first (A 0/5, B 0/5; the right note was named
-  10/10 by filename). The lookup step alone (C): skill fired 5/5, range overview read 4/5, index-first
-  walk 2/5 — agents list the directory and jump to the overview. With the repo's CLAUDE.md pointer
-  line too (D): 5/5, every rep the same four calls. The entry point relies on the pointer line.
+- On record (one private repo's 77 notes, its index then at `100`, Claude Opus 5.5 on Claude Code
+  2.1.348): without the lookup step the skill never fired and no rep read the index first (A 0/5,
+  B 0/5; the right note was named 10/10 by filename). The lookup step alone (C): skill fired 5/5, range
+  overview read 4/5, index-first walk 2/5 — agents list the directory and jump to the overview. With
+  the repo's CLAUDE.md pointer line too (D): 5/5, every rep the same four calls. The entry point
+  relies on the pointer line.
+- The index moved to `000` (2026-12-22). Checked on the same repo's notes, renamed, with five
+  subagent reps per arm given the skill text, not with this script. Without the pointer line, the old
+  lookup step (`100`) sent 3/5 to the missing `100` first and 4/5 also into `docs/superpowers/`; the
+  new one (`000`) walked index, overview, note 5/5. With the pointer line both started at `000` 5/5.
 
 ```bash
 SOURCE_NOTES=/path/repo/docs/notes SOURCE_CLAUDE_MD=/path/repo/CLAUDE.md \
 PROMPT='Find the design note for <topic> in this repo and tell me its path.' \
-INDEX_NOTE=100-notes.md RANGE_NOTE=300-<range>.md NOTE_PATTERN='33[0-4]-<topic>' EXACT_NOTE=330 \
+INDEX_NOTE=000-notes.md RANGE_NOTE=300-<range>.md NOTE_PATTERN='33[0-4]-<topic>' EXACT_NOTE=330 \
 PLUGIN_DIR=/tmp/tp-base ARM=A ./test-resuming-design-work-index.sh   # control; drop PLUGIN_DIR for C and D
 ```
 

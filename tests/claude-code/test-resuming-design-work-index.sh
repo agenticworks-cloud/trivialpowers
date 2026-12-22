@@ -36,7 +36,7 @@
 #   SOURCE_NOTES      directory holding the numbered notes, e.g. /path/repo/docs/notes
 #   SOURCE_CLAUDE_MD  that repo's CLAUDE.md (a pristine copy, if the live one already has the line)
 #   PROMPT            the retrieval prompt: names a topic, never a note number
-#   INDEX_NOTE        the index of ranges, e.g. 100-notes.md
+#   INDEX_NOTE        the index of ranges, e.g. 000-notes.md
 #   RANGE_NOTE        the range overview the topic lives in, e.g. 300-billing.md
 #   NOTE_PATTERN      grep -E pattern for an acceptable landing note, e.g. '33[0-4]-invoices'
 #   EXACT_NOTE        the number of the one right note, e.g. 330; the final answer must name it
