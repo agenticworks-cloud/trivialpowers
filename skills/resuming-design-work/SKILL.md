@@ -8,7 +8,7 @@ description: Use when picking up, extending, fixing or asking about work that re
 
 Start from the design doc and follow its links. Never start from an old plan.
 
-**Finding the design doc.** Open `docs/notes/100-notes.md`, or the index
+**Finding the design doc.** Open `docs/notes/000-notes.md`, or the index
 note the repo's CLAUDE.md names. If it exists, the repo keeps numbered
 notes: the index says what each range of hundreds covers, the range's
 `x00` overview says which of its notes is the design for the topic, and
