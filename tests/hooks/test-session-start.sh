@@ -317,6 +317,22 @@ else
     fail "session-start pipes its JSON through cat when cat is on PATH"
 fi
 
+# local: sean
+# Every session is told of the notes index, the one that resuming-design-work
+# opens. This fails when an upstream merge drops the line from the intro, or
+# when the index is renamed in one of the two skills only.
+notes_index="$(grep -oE 'docs/notes/[0-9]+-notes\.md' "$REPO_ROOT/skills/resuming-design-work/SKILL.md" | sort -u || true)"
+notes_index_home="$(make_home notes-index)"
+assert_command_output \
+    "session-start names the notes index that resuming-design-work opens" \
+    "nested" \
+    "${notes_index:-(resuming-design-work names no notes index)}" \
+    "" \
+    "$notes_index_home" \
+    CLAUDE_PLUGIN_ROOT="$REPO_ROOT" \
+    bash "$HOOK_UNDER_TEST"
+# /local
+
 if [[ "$FAILURES" -gt 0 ]]; then
     echo "STATUS: FAILED ($FAILURES failure(s))"
     exit 1

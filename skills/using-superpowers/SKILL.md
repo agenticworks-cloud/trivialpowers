@@ -21,6 +21,10 @@ This is not negotiable. You cannot rationalize your way out of this.
 
 **Before entering plan mode:** if you haven't already brainstormed, invoke the brainstorming skill first.
 
+<!-- local: sean -->
+**Before searching a repository, by text or by meaning:** read its `docs/notes/000-notes.md`. No such file: search. Else it leads to the range's `x00` overview, and that to the note with the design and the reasons; search for what they leave open.
+<!-- /local -->
+
 Then announce "Using [skill] to [purpose]" and follow the skill exactly. If it has a checklist, create a todo per item.
 
 ## Skill Priority

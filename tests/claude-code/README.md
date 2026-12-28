@@ -145,6 +145,24 @@ through the notes index (`000` → the range's `x00` overview → the note)?
   subagent reps per arm given the skill text, not with this script. Without the pointer line, the old
   lookup step (`100`) sent 3/5 to the missing `100` first and 4/5 also into `docs/superpowers/`; the
   new one (`000`) walked index, overview, note 5/5. With the pointer line both started at `000` 5/5.
+- The intro (`using-superpowers`) names the index too (2026-12-28), because this skill's step wasn't
+  enough: of one developer's 215 requests that led into such notes, 8 called the skill, 27 opened the
+  index at any point and 158 began with a search. `tests/hooks/test-session-start.sh` checks that the
+  intro names the index this skill opens. The wording was picked with fresh subagents on requests like
+  those, not with this script (Claude Opus 5.6, read-only, two private repos). Each was given the hook's
+  own text without its SUBAGENT-STOP block, which would have told it to ignore the line. Scored: on the
+  first request into a repo with an index, is the index opened before any search?
+  - No line: 0/8, though four of them called this skill.
+  - The line as it is: 9/9, two of them in the middle of a chat, each then the range's overview. The
+    process skill still came first: systematic-debugging in 3/3 runs of a bug report, brainstorming in
+    the one run of a feature request.
+  - A longer wording that also named this skill: 4/5, and in both runs of the bug report this skill took
+    the place of systematic-debugging. So the line names no skill.
+  - "open its `docs/notes/000-notes.md`, if it has one": 4/5. The fifth listed the folder to find out,
+    searched in the same step, and only grepped the index later. So reading the file is the check.
+  - What it costs: one failed read in a repo without an index, and the index and an overview read first
+    when a note is asked for by its number. A question for `git` alone opened no note.
+  - Its limit: it knows only `000-notes.md`. A repo whose CLAUDE.md names another index relies on that.
 
 ```bash
 SOURCE_NOTES=/path/repo/docs/notes SOURCE_CLAUDE_MD=/path/repo/CLAUDE.md \
