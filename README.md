@@ -36,7 +36,7 @@ Superpowers is a complete software development methodology for your coding agent
 - **TDD-based impl**: failing test first, then code, then a commit per task. Rulings and anything that changed during the build flow back into the design before merge.
 - **Local review**: on "make a PR", unless the change is trivial, a Fable 5.1 subagent reviews the diff and intent only (not the session). The session stops and shows the findings verbatim.
 - **PR**: the findings you choose are fixed, then the work is pushed as one PR with one squashed commit against the integration branch, with no second review.
-- Later work starts from the design (`resuming-design-work`), never from an old plan.
+- Later work starts from the design (`resuming-design-work`), never from an old plan. The intro every session gets (`using-superpowers`) says to read a repository's notes index, `docs/notes/000-notes.md`, before searching it.
 
 ## Table of Contents
 
