@@ -319,9 +319,10 @@ fi
 
 # local: sean
 # Every session is told of the notes index, the one that resuming-design-work
-# opens. This fails when an upstream merge drops the line from the intro, or
-# when the index is renamed in one of the two skills only.
-notes_index="$(grep -oE 'docs/notes/[0-9]+-notes\.md' "$REPO_ROOT/skills/resuming-design-work/SKILL.md" | sort -u || true)"
+# opens and regrouping-notes keeps. This fails when an upstream merge drops the
+# line from the intro, or when the index is renamed in one of the three skills
+# only: two names are then looked for as one.
+notes_index="$(grep -ohE 'docs/notes/[0-9]+-notes\.md' "$REPO_ROOT/skills/resuming-design-work/SKILL.md" "$REPO_ROOT/skills/regrouping-notes/SKILL.md" | sort -u || true)"
 notes_index_home="$(make_home notes-index)"
 assert_command_output \
     "session-start names the notes index that resuming-design-work opens" \
