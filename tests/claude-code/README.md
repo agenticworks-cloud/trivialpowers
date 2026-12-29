@@ -171,6 +171,35 @@ INDEX_NOTE=000-notes.md RANGE_NOTE=300-<range>.md NOTE_PATTERN='33[0-4]-<topic>'
 PLUGIN_DIR=/tmp/tp-base ARM=A ./test-resuming-design-work-index.sh   # control; drop PLUGIN_DIR for C and D
 ```
 
+#### regrouping-notes (no script)
+The skill and its line for a repository's notes index were tried with fresh subagents (2026-12-29, Claude
+Opus 5.6), each in a made-up repository of its own, given the session-start hook's text without its
+SUBAGENT-STOP block. They were judged by the files they left and by their last message.
+- "can you regroup them", about sixteen notes in one row, with no index and an open branch that adds one more:
+  - Without the skill: 4/4 moved everything first and told the user after. The moves were careful, with no
+    dead link and no number given to another note. But only 1/4 wrote overviews, and 3/4 left an index that
+    says to take the next number, which grows a new row.
+  - With it: 8/8 showed the old and new numbers, changed nothing and asked one question. After a yes, 8/8
+    moved the notes as shown, on a branch of their own: no dead link, no number given to another note, no
+    old number left outside the table, and overviews and the index's words in place.
+  - In the first five of those, four agents pointed out by themselves that nothing in the repository's
+    CLAUDE.md led to the new index. The skill now asks for that line: 3/3 showed it, then added it.
+- The line in the index ("When your note makes more than ten numbers in a row…"). The request was for
+  something else, a feature with a design note, where notes 100 to 110 already stood in a row:
+  - No line: 5/5 took 111, though the index asked for a multiple of ten for each topic. None showed a
+    grouping; one offered it in passing.
+  - The line: 4/4 finished the work, then showed every old and new number and asked. None moved a note.
+  - The line and the skill: 4/4 the same, and each also said what the move touches and which numbers stay
+    empty. One of the four was meant for the line alone and came upon the skill's folder.
+  - The line, where the notes were already grouped by tens: 0/3 raised it, and all took the right ten.
+- Why the rule is in the index: all 15 notes that one developer's sessions added in six days came from
+  sessions that had opened it within the day, nearly always within the hour. Only two of those had loaded
+  brainstorming. The line names no skill, because people and agents without this pack read it too.
+- Why "never one from the table of old numbers": in one repository, two of the notes added after a
+  regrouping had taken old numbers, although its index said, further down, that none is used again.
+- When you test: a file added to a skill's folder is announced to subagents that are already running. Finish
+  the runs without a skill before you write it.
+
 ## Adding New Tests
 
 1. Create new test file: `test-<skill-name>.sh`
