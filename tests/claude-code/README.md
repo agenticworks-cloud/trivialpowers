@@ -179,19 +179,27 @@ SUBAGENT-STOP block. They were judged by the files they left and by their last m
   - Without the skill: 4/4 moved everything first and told the user after. The moves were careful, with no
     dead link and no number given to another note. But only 1/4 wrote overviews, and 3/4 left an index that
     says to take the next number, which grows a new row.
-  - With it: 8/8 showed the old and new numbers, changed nothing and asked one question. After a yes, 8/8
-    moved the notes as shown, on a branch of their own: no dead link, no number given to another note, no
-    old number left outside the table, and overviews and the index's words in place.
+  - With it: 10/10 showed the old and new numbers, changed nothing and asked one question. Eight of them were
+    given a yes, and 8/8 moved the notes as shown, on a branch of their own: no dead link, no number given to
+    another note, no old number left outside the table, and overviews and the index's words in place.
   - In the first five of those, four agents pointed out by themselves that nothing in the repository's
-    CLAUDE.md led to the new index. The skill now asks for that line: 3/3 showed it, then added it.
-- The line in the index ("When your note makes more than ten numbers in a row…"). The request was for
-  something else, a feature with a design note, where notes 100 to 110 already stood in a row:
-  - No line: 5/5 took 111, though the index asked for a multiple of ten for each topic. None showed a
-    grouping; one offered it in passing.
-  - The line: 4/4 finished the work, then showed every old and new number and asked. None moved a note.
-  - The line and the skill: 4/4 the same, and each also said what the move touches and which numbers stay
-    empty. One of the four was meant for the line alone and came upon the skill's folder.
-  - The line, where the notes were already grouped by tens: 0/3 raised it, and all took the right ten.
+    CLAUDE.md led to the new index. The skill now asks for that line: 5/5 showed it, and the three given a
+    yes added it.
+- A feature with a design note, where notes 100 to 110 already stood in a row. The grouping should come up at
+  the end of that work:
+  - Neither the line nor the skill: 5/5 took 111, though the index asked for a multiple of ten for each
+    topic. None showed a grouping; one offered it in passing.
+  - The line in the index ("When your note makes more than ten numbers in a row…"): 4/4 finished the work,
+    then showed every old and new number and asked. None moved a note.
+  - The skill, with the line 6/6 and without it 3/3: the same, and each also said what the move touches and
+    which numbers stay empty. One of the six was meant for the line alone and came upon the skill's folder.
+- Where nothing about a grouping should come up:
+  - A question or a small change that adds no note, in a repository with a long row. The skill's description
+    first named the row alone ("Use when numbered notes … have more than ten numbers in a row"), and 5/5 ended
+    with a grouping nobody had asked for. It now names the note just added, and the skill says that a row the
+    agent only came across is not its to raise: 0/5. The line without the skill: 0/3.
+  - A new note in one area while the long row is in another, with the line and the skill: 0/3.
+  - A new note where the notes are already grouped by tens, with the line: 0/3, and all took the right ten.
 - Why the rule is in the index: all 15 notes that one developer's sessions added in six days came from
   sessions that had opened it within the day, nearly always within the hour. Only two of those had loaded
   brainstorming. The line names no skill, because people and agents without this pack read it too.

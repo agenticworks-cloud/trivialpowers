@@ -37,7 +37,7 @@ Superpowers is a complete software development methodology for your coding agent
 - **Local review**: on "make a PR", unless the change is trivial, a Fable 5.1 subagent reviews the diff and intent only (not the session). The session stops and shows the findings verbatim.
 - **PR**: the findings you choose are fixed, then the work is pushed as one PR with one squashed commit against the integration branch, with no second review.
 - Later work starts from the design (`resuming-design-work`), never from an old plan. The intro every session gets (`using-superpowers`) says to read a repository's notes index, `docs/notes/000-notes.md`, before searching it.
-- **Regrouping the notes**: when more than ten notes stand in a row with no gap, `regrouping-notes` gives them numbers by area and topic. It shows you each old and new number first, and moves nothing before your yes. The rule is also in the notes index, next to how to add a note, because that is what an agent reads when it adds one.
+- **Regrouping the notes**: when a new note makes more than ten in a row with no gap, or when you ask, `regrouping-notes` gives them numbers by area and topic. The agent finishes its work first, then shows you each old and new number, and moves nothing before your yes. The rule is also in the notes index, next to how to add a note, because that is what an agent reads when it adds one.
 
 ## Table of Contents
 

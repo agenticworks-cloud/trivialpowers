@@ -1,17 +1,17 @@
 ---
 name: regrouping-notes
-description: Use when numbered notes (docs/notes/NNN-topic.md) have more than ten numbers in a row with no gap, and when asked to group, regroup, renumber or reorganize such notes.
+description: Use when a numbered note you just added (docs/notes/NNN-topic.md) makes more than ten numbers in a row with no gap, and when asked to group, regroup, renumber or reorganize such notes.
 ---
 <!-- local: sean — whole skill is a trivialpowers addition -->
 
 # Regrouping Notes
 
 A note is found by its number: the hundred is its area, the ten its topic.
-More than ten numbers in a row with no gap say neither. Regroup early:
-tickets, chats and other repos keep the old numbers for good.
+More than ten numbers in a row with no gap say neither.
 
-**Never in the middle of other work.** Finish that first, and put part 1 at
-the end of your last message about it.
+**Unasked, only when you added a note to such a row in this session.** Finish
+your work first, and put part 1 at the end of your last message about it. A
+long row that you only came across is not yours to raise.
 
 **It takes two messages, with the user's yes between them.** Being asked to
 regroup is not that yes: they haven't seen the grouping yet.
